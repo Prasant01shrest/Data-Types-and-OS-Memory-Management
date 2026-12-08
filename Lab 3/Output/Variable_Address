@@ -1,0 +1,15 @@
+//COmpiling the code
+~/Documents/Web Technology 1m 41s
+❯ gcc Variable_Address.c -o Variable_Address
+
+//Running the code
+~/Documents/Web Technology
+❯ ./Variable_Address
+.......Variable Addresses.......  //Output
+
+global_var: 0x564301447038 (Data/BSS)
+bss_var: 0x564301447044 (Data/BSS)
+local_var: 0x7ffedf005dac (Stack)
+local_static: 0x56430144703c (Data/BSS)
+heap_var ptr: 0x7ffedf005db0 (Stack - pointer)
+*heap_var: 0x564331f95010 (Heap - data)
