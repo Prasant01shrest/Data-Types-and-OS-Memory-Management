@@ -1,0 +1,15 @@
+//COmpiling the code
+~/Documents/Web Technology 3m 7s
+❯ gcc Data_Type_Size.c -o Data_Type_Size
+
+//Running the code
+~/Documents/Web Technology
+❯ ./Data_Type_Size
+=== Data Type Sizes on This System === //Output
+
+char: 1 bytes
+int: 4 bytes
+float: 4 bytes
+double: 8 bytes
+long: 8 bytes
+pointer: 8 bytes
