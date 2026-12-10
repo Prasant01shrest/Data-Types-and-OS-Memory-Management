@@ -1,0 +1,141 @@
+//Compiling the code with debugging symbol
+~/Documents/Web Technology
+❯ gcc -g demo2.c -o demo2
+  
+//Initialize the target binary within the debugger environment
+~/Documents/Web Technology 13m 22s
+❯ gdb ./demo2
+GNU gdb (GDB) 18.1
+Copyright (C) 2026 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-pc-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Find the GDB manual online at:                                               ┃
+┃ http://www.gnu.org/software/gdb/documentation/.                              ┃
+┃ For help, type "help".                                                       ┃
+┃ Type "apropos word" to search for commands related to "word".                ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Reading symbols from ./demo2...
+(gdb) break 22  //Configure a breakpoint at line 22 to halt operations r
+Breakpoint 1 at 0x11f1: file demo2.c, line 22.
+(gdb) run
+Starting program: /home/zeno/Documents/Web Technology/demo2 
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.archlinux.org>
+  <https://debuginfod.cachyos.org>
+Enable debuginfod for this session? (y or [n]) y
+Debuginfod has been enabled.
+To make this setting permanent, add 'set debuginfod enabled on' to .gdbinit.
+⚠ warning: BFD: warning: /home/zeno/.cache/debuginfod_client/1b922732e0c919d4009f256b3c4015f943c259ef/debuginfo has a section extending past end of file
+⚠ warning: `/home/zeno/.cache/debuginfod_client/1b922732e0c919d4009f256b3c4015f943c259ef/debuginfo': can't read symbols: file format not recognized.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
+Addresses:
+Data (Global Initialized): 0x555555558020
+Text String (ROData): 0x555555556008
+Text Code (Function): 0x555555555169
+Executing within the text segment instruction block.
+
+Breakpoint 1, main () at demo2.c:22
+22       printf("Ready for Text/Data segment inspection!\n");
+
+(gdb) info files    //Query the debugger to print the file section layout map structured by the linker
+Symbols from "/home/zeno/Documents/Web Technology/demo2".
+Native process:
+        Using the running image of child process 20884.
+        While running this, GDB does not access memory from...
+Local exec file:
+        `/home/zeno/Documents/Web Technology/demo2', file type elf64-x86-64.
+        Entry point: 0x555555555050
+        0x0000555555554388 - 0x00005555555543ac is .note.gnu.build-id
+        0x00005555555543ac - 0x00005555555543c8 is .interp
+        0x00005555555543c8 - 0x00005555555543e4 is .gnu.hash
+        0x00005555555543e8 - 0x00005555555544a8 is .dynsym
+        0x00005555555544a8 - 0x000055555555453c is .dynstr
+        0x000055555555453c - 0x000055555555454c is .gnu.version
+        0x0000555555554550 - 0x0000555555554580 is .gnu.version_r
+        0x0000555555554580 - 0x0000555555554658 is .rela.dyn
+        0x0000555555554658 - 0x0000555555554688 is .rela.plt
+        0x0000555555555000 - 0x000055555555501b is .init
+        0x0000555555555020 - 0x0000555555555050 is .plt
+        0x0000555555555050 - 0x0000555555555207 is .text
+        0x0000555555555208 - 0x0000555555555215 is .fini
+        0x0000555555556000 - 0x00005555555560e8 is .rodata
+        0x00005555555560e8 - 0x0000555555556114 is .eh_frame_hdr
+        0x0000555555556118 - 0x00005555555561b4 is .eh_frame
+        0x00005555555561b8 - 0x0000555555556224 is .sframe
+        0x0000555555556240 - 0x0000555555556280 is .note.gnu.property
+        0x0000555555556280 - 0x00005555555562a0 is .note.ABI-tag
+        0x0000555555557dd0 - 0x0000555555557dd8 is .init_array
+        0x0000555555557dd8 - 0x0000555555557de0 is .fini_array
+        0x0000555555557de0 - 0x0000555555557fc0 is .dynamic
+        0x0000555555557fc0 - 0x0000555555557fe8 is .got
+        0x0000555555557fe8 - 0x0000555555558010 is .got.plt
+        0x0000555555558010 - 0x0000555555558030 is .data
+        0x0000555555558030 - 0x0000555555558038 is .bss
+        0x00007ffff7fb82e0 - 0x00007ffff7fb8304 is .note.gnu.build-id in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb8308 - 0x00007ffff7fb84f0 is .gnu.hash in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb84f0 - 0x00007ffff7fb88b0 is .dynsym in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb88b0 - 0x00007ffff7fb8b75 is .dynstr in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb8b76 - 0x00007ffff7fb8bc6 is .gnu.version in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb8bc8 - 0x00007ffff7fb8cb4 is .gnu.version_d in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb8cb8 - 0x00007ffff7fb8cd0 is .rela.dyn in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb8cd0 - 0x00007ffff7fb8cf0 is .relr.dyn in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb9000 - 0x00007ffff7fea985 is .text in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7feb000 - 0x00007ffff7ff23a8 is .rodata in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ff23a8 - 0x00007ffff7ff23a9 is .stapsdt.base in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ff23ac - 0x00007ffff7ff2f48 is .eh_frame_hdr in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ff2f48 - 0x00007ffff7ff6984 is .eh_frame in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ff6988 - 0x00007ffff7ffa69d is .sframe in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ffa6a0 - 0x00007ffff7ffa6e0 is .note.gnu.property in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ffb620 - 0x00007ffff7ffce60 is .data.rel.ro in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ffce60 - 0x00007ffff7ffcfd0 is .dynamic in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ffcfd0 - 0x00007ffff7ffcff0 is .got in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ffd000 - 0x00007ffff7ffd85c is .data in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ffd860 - 0x00007ffff7ffe3c0 is .bss in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb6190 - 0x00007ffff7fb6218 is .hash in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6218 - 0x00007ffff7fb6290 is .gnu.hash in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6290 - 0x00007ffff7fb6410 is .dynsym in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6410 - 0x00007ffff7fb6536 is .dynstr in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6536 - 0x00007ffff7fb6556 is .gnu.version in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6558 - 0x00007ffff7fb6590 is .gnu.version_d in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6590 - 0x00007ffff7fb6650 is .dynamic in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6650 - 0x00007ffff7fb6660 is .rodata in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6660 - 0x00007ffff7fb66b4 is .note in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb66b4 - 0x00007ffff7fb6728 is .eh_frame_hdr in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6728 - 0x00007ffff7fb6934 is .eh_frame in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6940 - 0x00007ffff7fb7a13 is .text in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb7a13 - 0x00007ffff7fb7ae5 is .altinstructions in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb7ae5 - 0x00007ffff7fb7b21 is .altinstr_replacement in system-supplied DSO at 0x7ffff7fb6000
+--Type <RET> for more, q to quit, c to continue without paging--q
+❌ Quit
+
+//Auditing Initialized Data Memory Layout
+(gdb) print &data_global_var
+$1 = (int *) 0x555555558020 <data_global_var>
+(gdb) x/wx &data_global_var
+0x555555558020 <data_global_var>:       0x12345678
+(gdb) x/4xb &data_global_var
+0x555555558020 <data_global_var>:       0x78    0x56    0x34    0x12
+(gdb) print text_string_literal
+$2 = 0x555555556008 " Text_Segment_Verification"
+(gdb) x/s text_string_literal
+0x555555556008: " Text_Segment_Verification"
+(gdb) x/s text_string_literal
+0x555555556008: " Text_Segment_Verification"
+(gdb) print &text_string_literal
+$3 = (const char **) 0x555555558028 <text_string_literal>
+(gdb) continue
+Continuing.
+Ready for Text/Data segment inspection!
+[Inferior 1 (process 20884) exited normally]
+(gdb) quit
