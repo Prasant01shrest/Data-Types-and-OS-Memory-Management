@@ -1,0 +1,10 @@
+//COmpiling the code
+~/Documents/Web Technology 1m 6s
+❯ gcc Pointer_Memory_Allocation.c -o Pointer_Memory_Allocation
+
+  //Running te program
+~/Documents/Web Technology
+❯ ./Pointer_Memory_Allocation
+Address of pointer (STACK): 0x7ffd7a61cee0
+Address of data (HEAP): 0x564ff1a71010
+Value stored: 30
