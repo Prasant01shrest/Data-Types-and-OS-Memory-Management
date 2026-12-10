@@ -1,0 +1,233 @@
+//nitialize the target binary within the debugger environment
+~/Documents/Web Technology 1m 56s
+❯ gcc -g demo.c -o demo
+
+//Inside the GDB session console, configure a breakpoint at line 23 
+~/Documents/Web Technology
+❯ gdb ./demo
+GNU gdb (GDB) 18.1
+Copyright (C) 2026 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-pc-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Find the GDB manual online at:                                               ┃
+┃ http://www.gnu.org/software/gdb/documentation/.                              ┃
+┃ For help, type "help".                                                       ┃
+┃ Type "apropos word" to search for commands related to "word".                ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Reading symbols from ./demo...
+(gdb) break 23
+Breakpoint 1 at 0x1243: file demo.c, line 23.
+(gdb) run
+Starting program: /home/zeno/Documents/Web Technology/demo 
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.archlinux.org>
+  <https://debuginfod.cachyos.org>
+Enable debuginfod for this session? (y or [n]) y
+Debuginfod has been enabled.
+To make this setting permanent, add 'set debuginfod enabled on' to .gdbinit.
+Downloading separate debug info for system-supplied DSO at 0x7ffff7fb6000
+⚠ warning: BFD: warning: /home/zeno/.cache/debuginfod_client/1b922732e0c919d4009f256b3c4015f943c259ef/debuginfo has a section extending past end of file                                                                        
+⚠ warning: `/home/zeno/.cache/debuginfod_client/1b922732e0c919d4009f256b3c4015f943c259ef/debuginfo': can't read symbols: file format not recognized.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
+Addresses:
+BSS (Global): 0x55555555803c
+Stack (Local): 0x7fffffffe06c
+Heap (Dynamic): 0x555555559010
+
+Breakpoint 1, main () at demo.c:23
+23       printf("Ready for GDB inspection!\n");
+(gdb) info files //Query GDB to expose the structural mapping arrangement generated during compilation linking phases
+Symbols from "/home/zeno/Documents/Web Technology/demo".
+Native process:
+        Using the running image of child process 28892.
+        While running this, GDB does not access memory from...
+Local exec file:
+        `/home/zeno/Documents/Web Technology/demo', file type elf64-x86-64.
+        Entry point: 0x555555555080
+        0x0000555555554388 - 0x00005555555543ac is .note.gnu.build-id
+        0x00005555555543ac - 0x00005555555543c8 is .interp
+        0x00005555555543c8 - 0x00005555555543e4 is .gnu.hash
+        0x00005555555543e8 - 0x00005555555544f0 is .dynsym
+        0x00005555555544f0 - 0x00005555555545ab is .dynstr
+        0x00005555555545ac - 0x00005555555545c2 is .gnu.version
+        0x00005555555545c8 - 0x0000555555554608 is .gnu.version_r
+        0x0000555555554608 - 0x00005555555546c8 is .rela.dyn
+        0x00005555555546c8 - 0x0000555555554740 is .rela.plt
+        0x0000555555555000 - 0x000055555555501b is .init
+        0x0000555555555020 - 0x0000555555555080 is .plt
+        0x0000555555555080 - 0x0000555555555279 is .text
+        0x000055555555527c - 0x0000555555555289 is .fini
+        0x0000555555556000 - 0x0000555555556062 is .rodata
+        0x0000555555556064 - 0x0000555555556088 is .eh_frame_hdr
+        0x0000555555556088 - 0x0000555555556104 is .eh_frame
+        0x0000555555556108 - 0x0000555555556174 is .sframe
+        0x0000555555556190 - 0x00005555555561d0 is .note.gnu.property
+        0x00005555555561d0 - 0x00005555555561f0 is .note.ABI-tag
+        0x0000555555557dd0 - 0x0000555555557dd8 is .init_array
+        0x0000555555557dd8 - 0x0000555555557de0 is .fini_array
+        0x0000555555557de0 - 0x0000555555557fc0 is .dynamic
+        0x0000555555557fc0 - 0x0000555555557fe8 is .got
+        0x0000555555557fe8 - 0x0000555555558028 is .got.plt
+        0x0000555555558028 - 0x0000555555558038 is .data
+        0x0000555555558038 - 0x0000555555558040 is .bss
+        0x00007ffff7fb82e0 - 0x00007ffff7fb8304 is .note.gnu.build-id in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb8308 - 0x00007ffff7fb84f0 is .gnu.hash in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb84f0 - 0x00007ffff7fb88b0 is .dynsym in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb88b0 - 0x00007ffff7fb8b75 is .dynstr in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb8b76 - 0x00007ffff7fb8bc6 is .gnu.version in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb8bc8 - 0x00007ffff7fb8cb4 is .gnu.version_d in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb8cb8 - 0x00007ffff7fb8cd0 is .rela.dyn in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb8cd0 - 0x00007ffff7fb8cf0 is .relr.dyn in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb9000 - 0x00007ffff7fea985 is .text in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7feb000 - 0x00007ffff7ff23a8 is .rodata in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ff23a8 - 0x00007ffff7ff23a9 is .stapsdt.base in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ff23ac - 0x00007ffff7ff2f48 is .eh_frame_hdr in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ff2f48 - 0x00007ffff7ff6984 is .eh_frame in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ff6988 - 0x00007ffff7ffa69d is .sframe in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ffa6a0 - 0x00007ffff7ffa6e0 is .note.gnu.property in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ffb620 - 0x00007ffff7ffce60 is .data.rel.ro in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ffce60 - 0x00007ffff7ffcfd0 is .dynamic in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ffcfd0 - 0x00007ffff7ffcff0 is .got in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ffd000 - 0x00007ffff7ffd85c is .data in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7ffd860 - 0x00007ffff7ffe3c0 is .bss in /lib64/ld-linux-x86-64.so.2
+        0x00007ffff7fb6190 - 0x00007ffff7fb6218 is .hash in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6218 - 0x00007ffff7fb6290 is .gnu.hash in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6290 - 0x00007ffff7fb6410 is .dynsym in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6410 - 0x00007ffff7fb6536 is .dynstr in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6536 - 0x00007ffff7fb6556 is .gnu.version in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6558 - 0x00007ffff7fb6590 is .gnu.version_d in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6590 - 0x00007ffff7fb6650 is .dynamic in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6650 - 0x00007ffff7fb6660 is .rodata in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6660 - 0x00007ffff7fb66b4 is .note in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb66b4 - 0x00007ffff7fb6728 is .eh_frame_hdr in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6728 - 0x00007ffff7fb6934 is .eh_frame in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb6940 - 0x00007ffff7fb7a13 is .text in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb7a13 - 0x00007ffff7fb7ae5 is .altinstructions in system-supplied DSO at 0x7ffff7fb6000
+        0x00007ffff7fb7ae5 - 0x00007ffff7fb7b21 is .altinstr_replacement in system-supplied DSO at 0x7ffff7fb6000
+--Type <RET> for more, q to quit, c to continue without paging--q
+❌ Quit
+(gdb) print &bss_global_var
+$1 = (int *) 0x55555555803c <bss_global_var>
+(gdb) info proc mappings  //Extracting OS Kernel Address Tables
+process 28892
+Mapped address spaces:
+
+Start Addr         End Addr           Size               Offset             Perms File 
+0x0000555555554000 0x0000555555555000 0x1000             0x0                r--p  /home/zeno/Documents/Web Technology/demo 
+0x0000555555555000 0x0000555555556000 0x1000             0x1000             r-xp  /home/zeno/Documents/Web Technology/demo 
+0x0000555555556000 0x0000555555557000 0x1000             0x2000             r--p  /home/zeno/Documents/Web Technology/demo 
+0x0000555555557000 0x0000555555558000 0x1000             0x2000             r--p  /home/zeno/Documents/Web Technology/demo 
+0x0000555555558000 0x0000555555559000 0x1000             0x3000             rw-p  /home/zeno/Documents/Web Technology/demo 
+0x0000555555559000 0x000055555557a000 0x21000            0x0                rw-p  [heap] 
+0x00007ffff7c00000 0x00007ffff7c24000 0x24000            0x0                r--p  /usr/lib/libc.so.6 
+0x00007ffff7c24000 0x00007ffff7dc1000 0x19d000           0x24000            r-xp  /usr/lib/libc.so.6 
+0x00007ffff7dc1000 0x00007ffff7e3a000 0x79000            0x1c1000           r--p  /usr/lib/libc.so.6 
+0x00007ffff7e3a000 0x00007ffff7e3e000 0x4000             0x23a000           r--p  /usr/lib/libc.so.6 
+0x00007ffff7e3e000 0x00007ffff7e40000 0x2000             0x23e000           rw-p  /usr/lib/libc.so.6 
+0x00007ffff7e40000 0x00007ffff7e48000 0x8000             0x0                rw-p   
+0x00007ffff7f7e000 0x00007ffff7f83000 0x5000             0x0                rw-p   
+0x00007ffff7f83000 0x00007ffff7fb0000 0x2d000            0x0                r--p  /etc/ld.so.cache 
+0x00007ffff7fb0000 0x00007ffff7fb4000 0x4000             0x0                r--p  [vvar] 
+0x00007ffff7fb4000 0x00007ffff7fb6000 0x2000             0x0                r--p  [vvar_vclock] 
+0x00007ffff7fb6000 0x00007ffff7fb8000 0x2000             0x0                r-xp  [vdso] 
+0x00007ffff7fb8000 0x00007ffff7fb9000 0x1000             0x0                r--p  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7fb9000 0x00007ffff7feb000 0x32000            0x1000             r-xp  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7feb000 0x00007ffff7ffb000 0x10000            0x33000            r--p  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7ffb000 0x00007ffff7ffd000 0x2000             0x43000            r--p  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7ffd000 0x00007ffff7ffe000 0x1000             0x45000            rw-p  /usr/lib/ld-linux-x86-64.so.2 
+0x00007ffff7ffe000 0x00007ffff7fff000 0x1000             0x0                rw-p   
+0x00007ffffffde000 0x00007ffffffff000 0x21000            0x0                rw-p  [stack] 
+0xffffffffff600000 0xffffffffff601000 0x1000             0x0                --xp  [vsyscall] 
+
+//Auditing Local Register States and Low-Level Cells
+(gdb) print stack_local_var
+$2 = 42
+(gdb)  print &stack_local_var
+$3 = (int *) 0x7fffffffe06c
+(gdb)  x/4wx $sp
+0x7fffffffe060: 0xf7fb8000      0x00007fff      0x00000025      0x0000002a
+
+//Transitioning the query to examine the heap data pool
+(gdb)  print heap_ptr
+$4 = (int *) 0x555555559010
+(gdb) x/1wd heap_ptr
+0x555555559010: 99
+(gdb) continue
+Continuing.
+Ready for GDB inspection!
+[Inferior 1 (pro
+cess 28892) exited normally]
+(gdb) quit
+
+//readelf -l: to read progam header
+//~/Documents/Web Technology 46s
+❯ readelf -l demo
+
+Elf file type is DYN (Position-Independent Executable file)
+Entry point 0x1080
+There are 15 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset             VirtAddr           PhysAddr
+                 FileSiz            MemSiz              Flags  Align
+  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040
+                 0x0000000000000348 0x0000000000000348  R      0x8
+  INTERP         0x00000000000003ac 0x00000000000003ac 0x00000000000003ac
+                 0x000000000000001c 0x000000000000001c  R      0x1
+      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]
+  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000740 0x0000000000000740  R      0x1000
+  LOAD           0x0000000000001000 0x0000000000001000 0x0000000000001000
+                 0x0000000000000289 0x0000000000000289  R E    0x1000
+  LOAD           0x0000000000002000 0x0000000000002000 0x0000000000002000
+                 0x00000000000001f0 0x00000000000001f0  R      0x1000
+  LOAD           0x0000000000002dd0 0x0000000000003dd0 0x0000000000003dd0
+                 0x0000000000000268 0x0000000000000270  RW     0x1000
+  DYNAMIC        0x0000000000002de0 0x0000000000003de0 0x0000000000003de0
+                 0x00000000000001e0 0x00000000000001e0  RW     0x8
+  NOTE           0x0000000000000388 0x0000000000000388 0x0000000000000388
+                 0x0000000000000024 0x0000000000000024  R      0x4
+  NOTE           0x0000000000002190 0x0000000000002190 0x0000000000002190
+                 0x0000000000000040 0x0000000000000040  R      0x8
+  NOTE           0x00000000000021d0 0x00000000000021d0 0x00000000000021d0
+                 0x0000000000000020 0x0000000000000020  R      0x4
+  GNU_PROPERTY   0x0000000000002190 0x0000000000002190 0x0000000000002190
+                 0x0000000000000040 0x0000000000000040  R      0x8
+  GNU_EH_FRAME   0x0000000000002064 0x0000000000002064 0x0000000000002064
+                 0x0000000000000024 0x0000000000000024  R      0x4
+  GNU_SFRAME     0x0000000000002108 0x0000000000002108 0x0000000000002108
+                 0x0000000000000088 0x0000000000000088  R      0x8
+  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000000 0x0000000000000000  RW     0x10
+  GNU_RELRO      0x0000000000002dd0 0x0000000000003dd0 0x0000000000003dd0
+                 0x0000000000000230 0x0000000000000230  R      0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .interp 
+   02     .note.gnu.build-id .interp .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt 
+   03     .init .plt .text .fini 
+   04     .rodata .eh_frame_hdr .eh_frame .sframe .note.gnu.property .note.ABI-tag 
+   05     .init_array .fini_array .dynamic .got .got.plt .data .bss 
+   06     .dynamic 
+   07     .note.gnu.build-id 
+   08     .note.gnu.property 
+   09     .note.ABI-tag 
+   10     .note.gnu.property 
+   11     .eh_frame_hdr 
+   12     .sframe 
+   13     
+   14     .init_array .fini_array .dynamic .got 
+
